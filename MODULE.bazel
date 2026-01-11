@@ -1,0 +1,4 @@
+module(name = "rules_java_issue_342", version = "0.1")
+
+bazel_dep(name = "rules_java", version = "9.3.0")
+

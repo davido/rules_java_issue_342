@@ -1,0 +1,26 @@
+load("@rules_java//java:defs.bzl", "java_binary", "java_library")
+
+java_library(
+    name = "dummy_lib",
+    srcs = ["src/main/java/repro/Dummy.java"],
+)
+
+java_library(
+    name = "some_lib",
+    srcs = ["src/main/java/repro/SomeLib.java"],
+)
+
+java_binary(
+    name = "framework",
+    main_class = "repro.Dummy",
+    runtime_deps = [":dummy_lib"],
+    deploy_env = [":framework_deploy_env"],
+)
+
+java_binary(
+    name = "framework_deploy_env",
+    main_class = "Dummy",
+    runtime_deps = [
+        ":some_lib",
+    ],
+)
